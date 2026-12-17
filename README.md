@@ -25,7 +25,7 @@ Content-Type: application/json
 
 ```json
 {
-  "role": "Senior Software Engineer @ Regie.ai",
+  "role": "Lead Consultant @ Thoughtworks",
   "location": "Bengaluru, India",
   "experience": "7+ years",
   "domains": ["SaaS", "fintech", "logistics", "consulting", "real-time comms"],
@@ -44,20 +44,64 @@ Content-Type: application/json
 
 </div>
 
-### 🛰️ Systems I've shipped
+### 🛰️ Systems I've worked on
 
 <details open>
-<summary><b>🎙️ Real-time voice and video</b> · Regie.ai</summary>
+<summary><b>📈 End-to-end analytics platform</b> · Thoughtworks · now</summary>
 <br>
 
-- Salesforce data streamed into a parallel-dialing orchestration platform
-- In-house video conferencing on WebRTC, with screen sharing
-- Real-time Answering Machine Detection from voice and silence patterns
+- **Infra tracking:** metrics across the infrastructure
+- **Product usage:** portal and user activity across multiple portals and devices, on an in-house tracking tool
+- **Data growth:** database growth tracking
+- **Stack:** TypeScript, React, Node.js, AWS Lambda, Step Functions, Glue, Spark, Redshift, RDS, Redis, QuickSight
+
+<sub>Design view: a simplified take on how this scales.</sub>
+
+```mermaid
+flowchart LR
+    SDK["In-house tracker<br/>portals and devices"] --> API["API Gateway<br/>+ Lambda"]
+    API <--> R[("Redis<br/>dedupe")]
+    API --> F["Data Firehose"]
+    F --> S3[("S3 raw")]
+    COL["Infra and DB<br/>collectors"] --> S3
+    SF["Step Functions"] -. orchestrates .-> G["Glue + Spark"]
+    S3 --> G
+    G --> RS[("Redshift")]
+    RS --> QS["QuickSight"]
+```
+
+</details>
+
+<details open>
+<summary><b>🎙️ Sales dialer and real-time conversations</b> · Regie.ai · until June 2026</summary>
+<br>
+
+- **Live calling:** parallel dialer, salesfloor, live listen
+- **Live intelligence:** transcripts, objection detection, answering machine detection
+- **Automation:** auto workflows, prospecting, CRM sync
+- **Video:** in-house WebRTC conferencing with screen sharing
+
+<sub>Design view: a simplified take on how this scales.</sub>
+
+```mermaid
+flowchart LR
+    D["Dialer<br/>orchestrator"] --> T["Telephony"]
+    T <--> M["Media servers"]
+    M <--> FL["Salesfloor and<br/>live listen"]
+    M --> STT["Streaming<br/>speech-to-text"]
+    STT --> AI["Objection<br/>detection"]
+    STT --> UI["Live transcript"]
+    AI --> UI
+    D --> BUS{{"Event bus"}}
+    STT --> BUS
+    BUS --> W["Auto workflows<br/>and prospecting"]
+    BUS --> C["CRM sync<br/>retries + DLQ"]
+```
 
 </details>
 
 <details>
-<summary><b>🗂️ High-volume ingestion</b> · Thoughtworks</summary>
+<summary><b>🗂️ High-volume ingestion</b> · Thoughtworks · earlier stint</summary>
 <br>
 
 - Stream-based Node.js parsers for XML, CSV, TXT and PDF with a tiny memory footprint
@@ -119,6 +163,8 @@ flowchart LR
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Redis](https://img.shields.io/badge/Redis-FF4438?style=flat-square&logo=redis&logoColor=white)
+![Redshift](https://img.shields.io/badge/Redshift-8C4FFF?style=flat-square)
+![Spark](https://img.shields.io/badge/Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
 ![DynamoDB](https://img.shields.io/badge/DynamoDB-4053D6?style=flat-square)
 ![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
 ![SQS/SNS](https://img.shields.io/badge/SQS%2FSNS-FF4F8B?style=flat-square)
@@ -126,6 +172,10 @@ flowchart LR
 
 **Cloud and reliability**<br>
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square)
+![Lambda](https://img.shields.io/badge/Lambda-FF9900?style=flat-square)
+![Step Functions](https://img.shields.io/badge/Step_Functions-FF4F8B?style=flat-square)
+![Glue](https://img.shields.io/badge/Glue-8C4FFF?style=flat-square)
+![QuickSight](https://img.shields.io/badge/QuickSight-4053D6?style=flat-square)
 ![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
